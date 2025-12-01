@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Votação</title>
+
+    <script src="regras.js"></script>
+
+    <style>
+        body { font-family: Arial; padding: 20px; background-color: #f9f9f9; }
+        .container { max-width: 350px; background: #fff; padding: 20px; border-radius: 6px; margin: auto; }
+        button { width: 100%; padding: 10px; margin-top: 15px; }
+        #resultado { margin-top: 20px; padding: 15px; background: #eee; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sistema de Votação</h2>
+
+    <label>Informe sua idade:</label>
+    <input type="number" id="idade" min="0" value="18">
+
+    <button onclick="processar()">Verificar</button>
+
+    <div id="resultado">Aguardando...</div>
+</div>
+
+<script>
+function processar() {
+    const idade = parseInt(document.getElementById("idade").value);
+    const resultado = verificarVoto(idade);
+    document.getElementById("resultado").innerText = resultado;
+}
+</script>
+
+</body>
+</html>
